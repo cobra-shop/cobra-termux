@@ -763,9 +763,10 @@ code.inline{
 }
 .course-card::before{
   content:"PY";
-  position:absolute;inset-inline-end:-8px;top:-26px;
+  position:absolute;inset-inline-start:-6px;bottom:-34px;
   font-family:var(--mono);font-size:7rem;font-weight:800;
-  color:var(--green);opacity:.05;line-height:1;letter-spacing:-4px;
+  color:var(--green);opacity:.045;line-height:1;letter-spacing:-4px;
+  pointer-events:none;
 }
 .course-card .cc-main{position:relative;z-index:1}
 .course-card h3{font-size:1.35rem;color:#fff;margin:12px 0 10px;line-height:1.5}
