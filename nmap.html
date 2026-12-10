@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nmap — شرح وأوامر جاهزة في تيرمكس | كوبرا</title>
+<meta name="description" content="أول أداة في أي معمل: تعرف إيه شغال على الشبكة.">
+<meta name="theme-color" content="#05070a">
+<meta name="author" content="كوبرا اليوتيوبر">
+<link rel="canonical" href="https://cobra-shop.github.io/cobra-shop/nmap.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="كوبرا | أدوات تيرمكس">
+<meta property="og:title" content="nmap — شرح وأوامر جاهزة في تيرمكس | كوبرا">
+<meta property="og:description" content="أول أداة في أي معمل: تعرف إيه شغال على الشبكة.">
+<meta property="og:url" content="https://cobra-shop.github.io/cobra-shop/nmap.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "nmap — شرح وأوامر جاهزة", "description": "أول أداة في أي معمل: تعرف إيه شغال على الشبكة.", "inLanguage": "ar", "url": "https://cobra-shop.github.io/cobra-shop/nmap.html", "author": {"@type": "Person", "name": "كوبرا اليوتيوبر"}, "publisher": {"@type": "Organization", "name": "كوبرا اليوتيوبر"}}</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js-anim");</script>
+<div class="warn-bar"><span class="dot">⚠</span> <b>بيئة تجريبية فقط</b> — كل الأدوات والأوامر هنا للتعلم على أجهزة تملكها أو معمل مخصص للتدريب. <span class="dot">⚠</span></div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="mark">🐍</span>
+      <span>كوبرا<small>TERMUX ARSENAL</small></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية"><ul class="nav-links"><li><a href="index.html">الرئيسية</a></li><li><a href="tools.html" class="active">الأدوات</a></li><li><a href="commands.html">أوامر جاهزة</a></li><li><a href="setup.html">تثبيت تيرمكس</a></li><li><a href="about.html">عن الموقع</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
+    <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <nav class="crumb" aria-label="مسار التنقل">
+    <a href="index.html">home</a><span class="sep">/</span><a href="tools.html">tools</a><span class="sep">/</span><span>nmap</span>
+  </nav>
+
+  <header class="tool-head">
+    <div class="cat-line"><span class="chip">🛰️ الشبكات</span><span class="chip red">سهل</span><span class="chip">6 أوامر</span></div>
+    <h1>nmap<em>_</em></h1>
+    <p class="sub">أول أداة في أي معمل: تعرف إيه شغال على الشبكة.</p>
+    <div class="tool-meta">
+      <span>الأداة: <b>nmap</b></span>
+      <span>المستوى: <b>سهل</b></span>
+      <span>البيئة: <b>Termux / Linux</b></span>
+    </div>
+  </header>
+</div>
+
+<section style="padding-top:26px">
+  <div class="wrap">
+    <div class="article">
+      <div class="note note-red">
+        <b>حدود الاستخدام</b>
+        <p>الفحص على شبكة مش بتاعتك (شبكة عامة، شركة، جار) جريمة في القانون المصري وفي قوانين معظم الدول. الفحص هنا على شبكتك أنت أو معملك.</p>
+      </div>
+
+      <h2>الأداة دي بتعمل إيه</h2>
+      <p>Nmap هي عينك على الشبكة. بتقولك مين الأجهزة الموجودة، وإيه البورتات المفتوحة على كل جهاز، وإيه الخدمة الشغالة على كل بورت ونسختها. قبل أي خطوة في أي معمل، بتشغل nmap الأول عشان تعرف بتلعب على إيه.</p><p>في تيرمكس بتشتغل عادي من غير روت، لكن الفحص بيبقى من نوع connect scan (أبطأ شوية ويسيب أثر في لوج السيرفر). الفحص الصامت -sS محتاج روت، والموبايل العادي مش معاه روت.</p>
+
+      <h2>التثبيت في تيرمكس</h2>
+      <p>الأوامر دي بتتكتب جوه تيرمكس بالترتيب. لو ظهر <code class="inline">Unable to locate package</code>، شغّل <code class="inline">pkg update</code> الأول.</p>
+      <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg update &amp;&amp; pkg upgrade -y</code></pre></div><div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg install nmap -y</code></pre></div><div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>nmap --version</code></pre></div>
+
+      <h2>أوامر جاهزة للنسخ</h2>
+      <p>كل أمر جنبه شرحه. اضغط «نسخ» وبعدين الصقه في تيرمكس.</p>
+      <div class="cmd">
+  <div class="cmd-desc"><span class="num">01</span><span>اكتشاف الأجهزة الحية في شبكة البيت. ده أول أمر بتشغله، وبيوريك IP و MAC كل جهاز.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>nmap -sn 192.168.1.0/24</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">02</span><span>فحص أول 1000 بورت على جهاز في شبكتك. -sT هو الفحص اللي بيشتغل من غير روت.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>nmap -sT -p 1-1000 192.168.1.10</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">03</span><span>معرفة الخدمة ونسختها على كل بورت مفتوح. -T4 سرعة متوسطة-عالية، مناسبة للمعمل المحلي.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>nmap -sV -T4 192.168.1.10</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">04</span><span>فحص شامل: خدمات + نظام تشغيل + سكربتات افتراضية. بياخد وقت أطول.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>nmap -A -O 192.168.1.10</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">05</span><span>تشغيل سكربتات فحص الثغرات المعروفة. نتيجتها مؤشرات محتاجة تأكيد، مش حكم نهائي.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>nmap -Pn --script vuln 192.168.1.10</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">06</span><span>فحص بورتات محددة وحفظ النتيجة في ملف نصي ترجعله بعدين.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>nmap -p 22,80,443 -sV -oN scan.txt 192.168.1.10</code></pre></div>
+</div>
+
+      <h2>سيناريو تدريب</h2>
+      <div class="note note-ok">
+        <b>المعمل</b>
+        <p>استخدم راوتر البيت أو جهاز قديم أو جهاز وهمي (VM) على نفس الشبكة. اعرف عنوانه من إعدادات الراوتر أو بأمر <code class='inline'>nmap -sn</code>.</p>
+      </div>
+
+      <h2>نصايح من التجربة</h2>
+      <ul><li>لو الفحص طلع كل الأجهزة down، الشبكة غالباً فيها عزل بين الأجهزة (AP isolation) شغال في الراوتر.</li><li>على الموبايل ابدأ بنطاق صغير (/24) وبورتات محددة، الفحص الكامل على الشبكة بيستهلك بطارية ووقت.</li><li>خد النتيجة لملف دايماً: <code class='inline'>-oN</code> نص عادي، <code class='inline'>-oX</code> XML لو هتفتحها بأداة تانية.</li></ul>
+
+      <h2>أخطاء شائعة</h2>
+      <ul><li>تشغيل <code class='inline'>-sS</code> على تيرمكس من غير روت وانتظار نتيجة: الأمر هيفشل أو يتحول لفحص عادي.</li><li>فحص نطاق كبير (/16) من الموبايل: هيفضل شغال ساعات وممكن يقطع الشبكة.</li></ul>
+
+      <div class="note note-warn">
+        <b>قاعدة واحدة تحكم كل حاجة</b>
+        <p>لو الجهاز أو الشبكة مش بتاعتك ومش مصرّح لك بيها كتابةً، متشغّلش الأداة. الاختبار الأخلاقي معناه تصريح، مش نية حسنة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">// NEXT</span><h2>أدوات قريبة من دي</h2></div>
+    <div class="grid grid-3"><a class="tool-card" href="netcat.html">
+  <div class="tool-top"><span class="tool-name">netcat<span>/</span></span><span class="chip">الشبكات</span></div>
+  <h3>السكين السويسري</h3><p>أبسط طريقة تفتح بورت، تكلّم سيرفر، وتنقل ملف.</p>
+  <span class="tool-link">افتح <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a><a class="tool-card" href="hydra.html">
+  <div class="tool-top"><span class="tool-name">hydra<span>/</span></span><span class="chip">كلمات المرور</span></div>
+  <h3>اختبار كلمات المرور</h3><p>بتجرب قوائم كلمات مرور على خدمة في معملك، عشان تعرف كلمة السر الضعيفة قبل غيرك.</p>
+  <span class="tool-link">افتح <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a><a class="tool-card" href="nikto.html">
+  <div class="tool-top"><span class="tool-name">nikto<span>/</span></span><span class="chip">الويب</span></div>
+  <h3>فاحص إعدادات السيرفر</h3><p>بيدور على ملفات وإعدادات قديمة ومكشوفة في سيرفر ويب.</p>
+  <span class="tool-link">افتح <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;justify-content:space-between"><a class="btn btn-ghost" href="netcat.html"><svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg> السكين السويسري</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-warn"><b>تحذير:</b> تحذير: أي أداة بداخل الموقع تُستعمل على بيئة تجريبية فقط وليس للاستخدام غير القانوني، استخدم العلم فيما يرضي الله عز وجل.</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">🐍</span><span>كوبرا<small>TERMUX ARSENAL</small></span></a>
+        <p style="margin-top:14px">موقع عربي لتعلم أدوات تيرمكس خطوة بخطوة، من أول <code class="inline">pkg install</code> لحد فهم الثغرة وإصلاحها.</p>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="tools.html">كل الأدوات</a></li>
+          <li><a href="commands.html">أوامر جاهزة</a></li>
+          <li><a href="setup.html">تثبيت تيرمكس</a></li>
+          <li><a href="about.html">عن الموقع وسياسة الاستخدام</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="https://youtube.com/@cobra_youtuber" target="_blank" rel="noopener">يوتيوب</a></li>
+          <li><a href="https://t.me/cobra_elyoutuber" target="_blank" rel="noopener">تيليجرام</a></li>
+          <li><a href="https://www.instagram.com/hamo_elyoutuber" target="_blank" rel="noopener">انستجرام</a></li>
+          <li><a href="https://cobra-shop.github.io/cobra-shop" target="_blank" rel="noopener">الموقع القديم</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> كوبرا اليوتيوبر — كل الحقوق محفوظة.</span>
+      <span>built for learning // ethical hacking only</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>

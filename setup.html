@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تثبيت تيرمكس خطوة بخطوة + حل المشاكل | كوبرا</title>
+<meta name="description" content="دليل تثبيت Termux من F-Droid، تحديث الحزم، توصيل التخزين، وتثبيت الأدوات الأساسية، مع حل أشهر مشاكل التثبيت.">
+<meta name="theme-color" content="#05070a">
+<meta name="author" content="كوبرا اليوتيوبر">
+<link rel="canonical" href="https://cobra-shop.github.io/cobra-shop/setup.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="كوبرا | أدوات تيرمكس">
+<meta property="og:title" content="تثبيت تيرمكس خطوة بخطوة + حل المشاكل | كوبرا">
+<meta property="og:description" content="دليل تثبيت Termux من F-Droid، تحديث الحزم، توصيل التخزين، وتثبيت الأدوات الأساسية، مع حل أشهر مشاكل التثبيت.">
+<meta property="og:url" content="https://cobra-shop.github.io/cobra-shop/setup.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>document.documentElement.classList.add("js-anim");</script>
+<div class="warn-bar"><span class="dot">⚠</span> <b>بيئة تجريبية فقط</b> — كل الأدوات والأوامر هنا للتعلم على أجهزة تملكها أو معمل مخصص للتدريب. <span class="dot">⚠</span></div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="mark">🐍</span>
+      <span>كوبرا<small>TERMUX ARSENAL</small></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية"><ul class="nav-links"><li><a href="index.html">الرئيسية</a></li><li><a href="tools.html">الأدوات</a></li><li><a href="commands.html">أوامر جاهزة</a></li><li><a href="setup.html" class="active">تثبيت تيرمكس</a></li><li><a href="about.html">عن الموقع</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
+    <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main>
+<section style="padding-top:34px">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">// SETUP</span>
+      <h2>ثبّت تيرمكس صح من أول مرة</h2>
+      <p>تيرمكس بيشتغل على أي أندرويد من غير روت. المشاكل اللي بتقابل 90% من الناس بتحصل في أول 10 دقايق، والخطوات دي بتعديها كلها.</p>
+    </div>
+    <div class="article">
+      <ol class="steps"><li>
+  <h3>نزّل تيرمكس من F-Droid</h3>
+  <p>نسخة جوجل بلاي قديمة ومش بتتحدث، ومكتباتها مش متوافقة مع الحزم الحديثة. حمّل التطبيق من صفحة Termux على F-Droid، ولو عندك نسخة بلاي قديمة إزالتها أفضل.</p>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code># بعد التثبيت من F-Droid، افتح التطبيق واكتب:</code></pre></div><div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>termux-info</code></pre></div>
+</li><li>
+  <h3>حدّث الحزم أول حاجة</h3>
+  <p>من غير التحديث ده أغلب أوامر التثبيت هتفشل برسالة Unable to locate package.</p>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg update &amp;&amp; pkg upgrade -y</code></pre></div>
+</li><li>
+  <h3>غيّر المرآة لو النت بطيء</h3>
+  <p>لو التحميل واقف على 0%، غيّر مصدر الحزم لميرور أقرب. اختار من القائمة وكرر التحديث.</p>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>termux-change-repo</code></pre></div><div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg update</code></pre></div>
+</li><li>
+  <h3>وصّل التخزين</h3>
+  <p>عشان تقدر تقرا ملفات الموبايل وتشغّل سكربتات من مجلد التنزيلات.</p>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>termux-setup-storage</code></pre></div><div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>ls ~/storage/shared</code></pre></div>
+</li><li>
+  <h3>ثبّت الأساسيات</h3>
+  <p>الأدوات اللي هتحتاجها في كل الصفحات: بايثون، جيت، محرر نص، وأدوات الشبكة.</p>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg install python git nano curl wget openssh nmap -y</code></pre></div>
+</li><li>
+  <h3>جهّز معملك</h3>
+  <p>المعمل هو الفرق بين التعلم والجريمة. أبسط معمل: موبايلك + لابتوب على نفس شبكة البيت، أو جهاز وهمي (VirtualBox) عليه نظام قابل للاختراق زي Metasploitable.</p>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code># على الموبايل: اعرف عنوانك</code></pre></div><div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>ip a | grep wlan0</code></pre></div>
+</li><li>
+  <h3>اتعلم الاختصارات</h3>
+  <p>الكتابة على الموبايل بتوجع. اختصارات بسيطة بتوفر وقت كبير.</p>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code># Tab = إكمال الأمر، سهم فوق = الأمر السابق</code></pre></div><div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>history | tail -10</code></pre></div>
+</li></ol>
+
+      <h2>مشاكل شائعة وحلولها</h2>
+      <table class="tbl">
+        <thead><tr><th>المشكلة</th><th>السبب</th><th>الحل</th></tr></thead>
+        <tbody>
+          <tr><td>Unable to locate package</td><td>قوائم الحزم قديمة</td><td><code class="inline">pkg update</code></td></tr>
+          <tr><td>التحميل واقف</td><td>مرآة بعيدة</td><td><code class="inline">termux-change-repo</code></td></tr>
+          <tr><td>Permission denied على التخزين</td><td>مفيش وصول</td><td><code class="inline">termux-setup-storage</code></td></tr>
+          <tr><td>تيرمكس بيتقفل في الخلفية</td><td>إدارة بطارية النظام</td><td>إلغاء تحسين البطارية + <code class="inline">termux-wake-lock</code></td></tr>
+          <tr><td>pip install فشل</td><td>الحزمة محتاجة مكتبات نظام</td><td>اقرا الخطأ، وغالباً <code class="inline">pkg install build-essential</code> أو مكتبة محددة</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note note-warn">
+        <b>عن الروت</b>
+        <p>أغلب الأدوات هنا بتشتغل من غير روت. الأدوات اللي محتاجة روت (زي وضع المراقبة في الواي فاي) مكتوب ده صريح في صفحتها. متحاولش تروت موبايلك بأدوات مجهولة: خطر أمني حقيقي على بياناتك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-warn"><b>تحذير:</b> تحذير: أي أداة بداخل الموقع تُستعمل على بيئة تجريبية فقط وليس للاستخدام غير القانوني، استخدم العلم فيما يرضي الله عز وجل.</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">🐍</span><span>كوبرا<small>TERMUX ARSENAL</small></span></a>
+        <p style="margin-top:14px">موقع عربي لتعلم أدوات تيرمكس خطوة بخطوة، من أول <code class="inline">pkg install</code> لحد فهم الثغرة وإصلاحها.</p>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="tools.html">كل الأدوات</a></li>
+          <li><a href="commands.html">أوامر جاهزة</a></li>
+          <li><a href="setup.html">تثبيت تيرمكس</a></li>
+          <li><a href="about.html">عن الموقع وسياسة الاستخدام</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="https://youtube.com/@cobra_youtuber" target="_blank" rel="noopener">يوتيوب</a></li>
+          <li><a href="https://t.me/cobra_elyoutuber" target="_blank" rel="noopener">تيليجرام</a></li>
+          <li><a href="https://www.instagram.com/hamo_elyoutuber" target="_blank" rel="noopener">انستجرام</a></li>
+          <li><a href="https://cobra-shop.github.io/cobra-shop" target="_blank" rel="noopener">الموقع القديم</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> كوبرا اليوتيوبر — كل الحقوق محفوظة.</span>
+      <span>built for learning // ethical hacking only</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>

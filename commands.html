@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أوامر تيرمكس جاهزة للنسخ — 60+ أمر بالعربي | كوبرا</title>
+<meta name="description" content="47 أمر تيرمكس جاهز للنسخ: تحديث الحزم، التنقل بين الملفات، أوامر الشبكة، بايثون وجيت، التشفير، SSH، وضغط الملفات. كل أمر بشرحه.">
+<meta name="theme-color" content="#05070a">
+<meta name="author" content="كوبرا اليوتيوبر">
+<link rel="canonical" href="https://cobra-shop.github.io/cobra-shop/commands.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="كوبرا | أدوات تيرمكس">
+<meta property="og:title" content="أوامر تيرمكس جاهزة للنسخ — 60+ أمر بالعربي | كوبرا">
+<meta property="og:description" content="47 أمر تيرمكس جاهز للنسخ: تحديث الحزم، التنقل بين الملفات، أوامر الشبكة، بايثون وجيت، التشفير، SSH، وضغط الملفات. كل أمر بشرحه.">
+<meta property="og:url" content="https://cobra-shop.github.io/cobra-shop/commands.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>document.documentElement.classList.add("js-anim");</script>
+<div class="warn-bar"><span class="dot">⚠</span> <b>بيئة تجريبية فقط</b> — كل الأدوات والأوامر هنا للتعلم على أجهزة تملكها أو معمل مخصص للتدريب. <span class="dot">⚠</span></div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="mark">🐍</span>
+      <span>كوبرا<small>TERMUX ARSENAL</small></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية"><ul class="nav-links"><li><a href="index.html">الرئيسية</a></li><li><a href="tools.html">الأدوات</a></li><li><a href="commands.html" class="active">أوامر جاهزة</a></li><li><a href="setup.html">تثبيت تيرمكس</a></li><li><a href="about.html">عن الموقع</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
+    <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main>
+<section style="padding-top:34px">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">// CHEAT SHEET</span>
+      <h2>أوامر تيرمكس جاهزة</h2>
+      <p>47 أمر مقسّمين على 7 مجموعات. كل أمر جنبه شرحه، وزرار نسخ واحد. ابدأ من فوق ونفّذ بالترتيب أول مرة.</p>
+    </div>
+    <div class="note note-ok">
+      <b>طريقة الاستخدام</b>
+      <p>افتح تيرمكس، اضغط «نسخ» جنب الأمر، الصقه، وبص على النتيجة. لو الأمر رجّع خطأ، اقرا سطر الخطأ نفسه قبل ما تدور على حل.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">// أول</span><h2>أول ما تفتح تيرمكس</h2></div>
+    <div class="article"><div class="cmd">
+  <div class="cmd-desc"><span>تحديث قوائم الحزم وترقية المثبَّت. أول أمر بعد أي تثبيت.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg update &amp;&amp; pkg upgrade -y</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>تغيير مرآة التحميل لو النت بطيء أو الأوامر بتفشل.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>termux-change-repo</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>الوصول لملفات الموبايل في مجلد ~/storage/shared.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>termux-setup-storage</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>تثبيت حزمة كاملة في أمر واحد.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg install python git nano -y</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>التأكد إن حزمة معينة مثبتة.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg list-installed | grep nmap</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>إزالة حزمة.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg uninstall nmap -y</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>تنظيف كاش الحزم لو المساحة قلت.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg clean</code></pre></div>
+</div></div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">// التنقل</span><h2>التنقل والملفات</h2></div>
+    <div class="article"><div class="cmd">
+  <div class="cmd-desc"><span>انت في أي مجلد دلوقتي.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pwd</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>عرض كل الملفات بما فيها المخفية بالتفاصيل.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>ls -la</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>الدخول لمساحة الموبايل بعد termux-setup-storage.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>cd /sdcard &amp;&amp; ls</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>إنشاء مجلد معمل والدخول فيه.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>mkdir -p ~/lab &amp;&amp; cd ~/lab</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>نسخ ملف.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>cp file.txt ~/lab/</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>تغيير اسم أو نقل ملف.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>mv old.txt new.txt</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>حذف مجلد بكل محتوياته. خد بالك: مفيش سلة محذوفات.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>rm -rf ~/lab/tmp</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>قراءة أول 20 سطر من ملف.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>cat file.txt | head -20</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>البحث عن كلمة في ملف (بدون حساسية لحالة الحروف).</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>grep -i &quot;error&quot; log.txt</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>محرر نص بسيط. الحفظ: Ctrl+O ثم Enter، الخروج: Ctrl+X.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>nano notes.txt</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>جعل ملف قابل للتنفيذ.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>chmod +x script.sh</code></pre></div>
+</div></div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">// الشبكة</span><h2>الشبكة</h2></div>
+    <div class="article"><div class="cmd">
+  <div class="cmd-desc"><span>عرض عنوانك المحلي على الشبكة (ابحث عن wlan0).</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>ip a</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>اختبار الوصول للراوتر أو أي جهاز.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>ping -c 4 192.168.1.1</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>قراءة هيدرات رد أي موقع.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>curl -I https://example.com</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>تحميل صفحة وطباعة أول سطورها.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>curl -s https://example.com | head -30</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>استعلام DNS عن عنوان نطاق.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>dig example.com +short</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>بيانات تسجيل النطاق (يحتاج pkg install whois).</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>whois example.com</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>البورتات المفتوحة محلياً.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>netstat -tulpn</code></pre></div>
+</div></div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">// بايثون</span><h2>بايثون وجيت</h2></div>
+    <div class="article"><div class="cmd">
+  <div class="cmd-desc"><span>التأكد من نسخة بايثون وpip.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>python -V &amp;&amp; pip -V</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>تثبيت مكتبة بايثون.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pip install requests</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>بيئة معزولة لكل مشروع.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>python -m venv venv &amp;&amp; source venv/bin/activate</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>تحميل مستودع.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>git clone https://github.com/user/repo.git</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>تحديث المستودع من المصدر.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>git pull</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>حالة المستودع وآخر 5 تعديلات.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>git status &amp;&amp; git log --oneline -5</code></pre></div>
+</div></div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">// التشفير</span><h2>التشفير والبصمات</h2></div>
+    <div class="article"><div class="cmd">
+  <div class="cmd-desc"><span>بصمة SHA-256 للملف، للمقارنة والتأكد من سلامته.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>sha256sum file.txt</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>بصمة MD5 لنص (للتجربة التعليمية).</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>echo -n &#x27;password&#x27; | md5sum</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>تشفير ملف بكلمة مرور.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>openssl enc -aes-256-cbc -salt -in file.txt -out file.enc</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>فك التشفير.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>openssl enc -d -aes-256-cbc -in file.enc -out file.txt</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>توليد مفتاح عشوائي قوي.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>openssl rand -hex 32</code></pre></div>
+</div></div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">// الضغط</span><h2>الضغط والملفات</h2></div>
+    <div class="article"><div class="cmd">
+  <div class="cmd-desc"><span>ضغط مجلد.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>tar -czf archive.tar.gz folder/</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>فك الضغط.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>tar -xzf archive.tar.gz</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>فك ملف zip.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg install unzip -y &amp;&amp; unzip file.zip</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>حجم مجلد.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>du -sh ~/lab</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>المساحة المتاحة على الجهاز.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>df -h</code></pre></div>
+</div></div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">// SSH</span><h2>SSH والجلسات</h2></div>
+    <div class="article"><div class="cmd">
+  <div class="cmd-desc"><span>تثبيت عميل وخادم SSH.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg install openssh -y</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>الاتصال بجهاز في شبكتك (معملك).</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>ssh user@192.168.1.10</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>توليد مفتاح SSH.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>ssh-keygen -t ed25519 -C &quot;termux&quot;</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>نسخ المفتاح للجهاز عشان الدخول من غير كلمة مرور.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>ssh-copy-id user@192.168.1.10</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>جلسة بتفضل شغالة لو التطبيق اتقفل.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg install tmux -y &amp;&amp; tmux</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span>منع النظام من إيقاف تيرمكس في الخلفية (يحتاج Termux:API).</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>termux-wake-lock</code></pre></div>
+</div></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-warn"><b>تحذير:</b> تحذير: أي أداة بداخل الموقع تُستعمل على بيئة تجريبية فقط وليس للاستخدام غير القانوني، استخدم العلم فيما يرضي الله عز وجل.</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">🐍</span><span>كوبرا<small>TERMUX ARSENAL</small></span></a>
+        <p style="margin-top:14px">موقع عربي لتعلم أدوات تيرمكس خطوة بخطوة، من أول <code class="inline">pkg install</code> لحد فهم الثغرة وإصلاحها.</p>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="tools.html">كل الأدوات</a></li>
+          <li><a href="commands.html">أوامر جاهزة</a></li>
+          <li><a href="setup.html">تثبيت تيرمكس</a></li>
+          <li><a href="about.html">عن الموقع وسياسة الاستخدام</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="https://youtube.com/@cobra_youtuber" target="_blank" rel="noopener">يوتيوب</a></li>
+          <li><a href="https://t.me/cobra_elyoutuber" target="_blank" rel="noopener">تيليجرام</a></li>
+          <li><a href="https://www.instagram.com/hamo_elyoutuber" target="_blank" rel="noopener">انستجرام</a></li>
+          <li><a href="https://cobra-shop.github.io/cobra-shop" target="_blank" rel="noopener">الموقع القديم</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> كوبرا اليوتيوبر — كل الحقوق محفوظة.</span>
+      <span>built for learning // ethical hacking only</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>

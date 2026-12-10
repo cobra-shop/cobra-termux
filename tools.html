@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كل أدوات تيرمكس — شرح وأوامر جاهزة | كوبرا</title>
+<meta name="description" content="قائمة أدوات تيرمكس المشروحة بالعربي: nmap، metasploit، sqlmap، hydra، netcat، aircrack-ng وغيرها، مع أوامر جاهزة وسيناريو تدريب.">
+<meta name="theme-color" content="#05070a">
+<meta name="author" content="كوبرا اليوتيوبر">
+<link rel="canonical" href="https://cobra-shop.github.io/cobra-shop/tools.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="كوبرا | أدوات تيرمكس">
+<meta property="og:title" content="كل أدوات تيرمكس — شرح وأوامر جاهزة | كوبرا">
+<meta property="og:description" content="قائمة أدوات تيرمكس المشروحة بالعربي: nmap، metasploit، sqlmap، hydra، netcat، aircrack-ng وغيرها، مع أوامر جاهزة وسيناريو تدريب.">
+<meta property="og:url" content="https://cobra-shop.github.io/cobra-shop/tools.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>document.documentElement.classList.add("js-anim");</script>
+<div class="warn-bar"><span class="dot">⚠</span> <b>بيئة تجريبية فقط</b> — كل الأدوات والأوامر هنا للتعلم على أجهزة تملكها أو معمل مخصص للتدريب. <span class="dot">⚠</span></div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="mark">🐍</span>
+      <span>كوبرا<small>TERMUX ARSENAL</small></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية"><ul class="nav-links"><li><a href="index.html">الرئيسية</a></li><li><a href="tools.html" class="active">الأدوات</a></li><li><a href="commands.html">أوامر جاهزة</a></li><li><a href="setup.html">تثبيت تيرمكس</a></li><li><a href="about.html">عن الموقع</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
+    <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main>
+<section style="padding-top:34px">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">// ARSENAL</span>
+      <h2>كل الأدوات</h2>
+      <p>12 أداة، كل واحدة بصفحة فيها الشرح، التثبيت، الأوامر الجاهزة، وسيناريو تدريب. استخدم البحث أو اختار المجال.</p>
+    </div>
+    <div class="filters">
+      <div class="search-box"><span class="mag">⌕</span><input type="search" placeholder="ابحث باسم الأداة أو المجال…" aria-label="بحث في الأدوات"></div>
+      <button class="filter-btn active" type="button" data-filter="all">الكل</button><button class="filter-btn" type="button" data-filter="net">🛰️ الشبكات</button><button class="filter-btn" type="button" data-filter="pass">🔑 كلمات المرور</button><button class="filter-btn" type="button" data-filter="web">🕸️ الويب</button><button class="filter-btn" type="button" data-filter="exploit">💥 الاستغلال</button><button class="filter-btn" type="button" data-filter="wifi">📡 الواي فاي</button><button class="filter-btn" type="button" data-filter="osint">🔍 الاستطلاع</button>
+    </div>
+    <div class="grid grid-3" id="tools-grid"><a class="tool-card reveal" href="nmap.html" data-cat="net" data-search="nmap nmap ماسح الشبكات أول أداة في أي معمل: تعرف إيه شغال على الشبكة. الشبكات سهل">
+  <div class="tool-top"><span class="tool-name">nmap<span>/</span></span><span class="chip">الشبكات</span></div>
+  <h3>ماسح الشبكات</h3>
+  <p>أول أداة في أي معمل: تعرف إيه شغال على الشبكة.</p>
+  <span class="tool-link">الشرح + 6 أوامر <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a><a class="tool-card reveal" href="netcat.html" data-cat="net" data-search="netcat netcat السكين السويسري أبسط طريقة تفتح بورت، تكلّم سيرفر، وتنقل ملف. الشبكات سهل">
+  <div class="tool-top"><span class="tool-name">netcat<span>/</span></span><span class="chip">الشبكات</span></div>
+  <h3>السكين السويسري</h3>
+  <p>أبسط طريقة تفتح بورت، تكلّم سيرفر، وتنقل ملف.</p>
+  <span class="tool-link">الشرح + 6 أوامر <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a><a class="tool-card reveal" href="hydra.html" data-cat="pass" data-search="hydra hydra اختبار كلمات المرور بتجرب قوائم كلمات مرور على خدمة في معملك، عشان تعرف كلمة السر الضعيفة قبل غيرك. كلمات المرور متوسط">
+  <div class="tool-top"><span class="tool-name">hydra<span>/</span></span><span class="chip">كلمات المرور</span></div>
+  <h3>اختبار كلمات المرور</h3>
+  <p>بتجرب قوائم كلمات مرور على خدمة في معملك، عشان تعرف كلمة السر الضعيفة قبل غيرك.</p>
+  <span class="tool-link">الشرح + 6 أوامر <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a><a class="tool-card reveal" href="john.html" data-cat="pass" data-search="john john the ripper كاسر الهاشات بياخد بصمة (hash) ويجرب يرجع منها كلمة المرور الأصلية. كلمات المرور متوسط">
+  <div class="tool-top"><span class="tool-name">john the ripper<span>/</span></span><span class="chip">كلمات المرور</span></div>
+  <h3>كاسر الهاشات</h3>
+  <p>بياخد بصمة (hash) ويجرب يرجع منها كلمة المرور الأصلية.</p>
+  <span class="tool-link">الشرح + 5 أوامر <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a><a class="tool-card reveal" href="hashcat.html" data-cat="pass" data-search="hashcat hashcat كسر الهاشات بالمعالج أسرع من john على كارت الشاشة، وعلى الموبايل بيفضل بطيء لكنه بيعلّمك منطق الهجوم. كلمات المرور متقدم">
+  <div class="tool-top"><span class="tool-name">hashcat<span>/</span></span><span class="chip">كلمات المرور</span></div>
+  <h3>كسر الهاشات بالمعالج</h3>
+  <p>أسرع من John على كارت الشاشة، وعلى الموبايل بيفضل بطيء لكنه بيعلّمك منطق الهجوم.</p>
+  <span class="tool-link">الشرح + 5 أوامر <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a><a class="tool-card reveal" href="sqlmap.html" data-cat="web" data-search="sqlmap sqlmap فاحص حقن sql بيكتشف ثغرات الحقن في تطبيق ويب في معملك، ويوريك أثرها. الويب متوسط">
+  <div class="tool-top"><span class="tool-name">sqlmap<span>/</span></span><span class="chip">الويب</span></div>
+  <h3>فاحص حقن SQL</h3>
+  <p>بيكتشف ثغرات الحقن في تطبيق ويب في معملك، ويوريك أثرها.</p>
+  <span class="tool-link">الشرح + 6 أوامر <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a><a class="tool-card reveal" href="nikto.html" data-cat="web" data-search="nikto nikto فاحص إعدادات السيرفر بيدور على ملفات وإعدادات قديمة ومكشوفة في سيرفر ويب. الويب سهل">
+  <div class="tool-top"><span class="tool-name">nikto<span>/</span></span><span class="chip">الويب</span></div>
+  <h3>فاحص إعدادات السيرفر</h3>
+  <p>بيدور على ملفات وإعدادات قديمة ومكشوفة في سيرفر ويب.</p>
+  <span class="tool-link">الشرح + 5 أوامر <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a><a class="tool-card reveal" href="gobuster.html" data-cat="web" data-search="gobuster gobuster اكتشاف المسارات بيدوّر على مجلدات وملفات مخفية في موقعك بقائمة كلمات. الويب متوسط">
+  <div class="tool-top"><span class="tool-name">gobuster<span>/</span></span><span class="chip">الويب</span></div>
+  <h3>اكتشاف المسارات</h3>
+  <p>بيدوّر على مجلدات وملفات مخفية في موقعك بقائمة كلمات.</p>
+  <span class="tool-link">الشرح + 5 أوامر <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a><a class="tool-card reveal" href="metasploit.html" data-cat="exploit" data-search="metasploit metasploit فريمورك الاستغلال أكبر مكتبة استغلالات تعليمية، بتشتغل على أجهزة معمل مصممة عمداً للاختراق. الاستغلال متقدم">
+  <div class="tool-top"><span class="tool-name">metasploit<span>/</span></span><span class="chip">الاستغلال</span></div>
+  <h3>فريمورك الاستغلال</h3>
+  <p>أكبر مكتبة استغلالات تعليمية، بتشتغل على أجهزة معمل مصممة عمداً للاختراق.</p>
+  <span class="tool-link">الشرح + 7 أوامر <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a><a class="tool-card reveal" href="aircrack-ng.html" data-cat="wifi" data-search="aircrack-ng aircrack-ng أدوات الشبكات اللاسلكية قراءة الشبكات اللاسلكية واختبار قوة شبكتك أنت. الواي فاي متقدم">
+  <div class="tool-top"><span class="tool-name">aircrack-ng<span>/</span></span><span class="chip">الواي فاي</span></div>
+  <h3>أدوات الشبكات اللاسلكية</h3>
+  <p>قراءة الشبكات اللاسلكية واختبار قوة شبكتك أنت.</p>
+  <span class="tool-link">الشرح + 6 أوامر <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a><a class="tool-card reveal" href="theharvester.html" data-cat="osint" data-search="theharvester theharvester استطلاع النطاقات بيجمع معلومات متاحة للعامة عن نطاقك: إيميلات، نطاقات فرعية، أسماء. الاستطلاع متوسط">
+  <div class="tool-top"><span class="tool-name">theHarvester<span>/</span></span><span class="chip">الاستطلاع</span></div>
+  <h3>استطلاع النطاقات</h3>
+  <p>بيجمع معلومات متاحة للعامة عن نطاقك: إيميلات، نطاقات فرعية، أسماء.</p>
+  <span class="tool-link">الشرح + 4 أوامر <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a><a class="tool-card reveal" href="sherlock.html" data-cat="osint" data-search="sherlock sherlock البحث عن اسم مستخدم بيدور على اسم مستخدم واحد في مئات المواقع ويقولك فين موجود. الاستطلاع سهل">
+  <div class="tool-top"><span class="tool-name">sherlock<span>/</span></span><span class="chip">الاستطلاع</span></div>
+  <h3>البحث عن اسم مستخدم</h3>
+  <p>بيدور على اسم مستخدم واحد في مئات المواقع ويقولك فين موجود.</p>
+  <span class="tool-link">الشرح + 5 أوامر <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a></div>
+    <div class="empty-note">مفيش أداة بالاسم ده. جرّب كلمة تانية أو اختار «الكل».</div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="note note-warn reveal">
+      <b>قبل ما تفتح أي أداة</b>
+      <p>كل الأدوات دي هتشتغل على أجهزة تملكها أو على معمل بتعمله بنفسك (جهاز وهمي أو جهاز قديم).
+      مفيش أمر واحد هنا موجّه لسيرفر حقيقي أو شبكة مش بتاعتك. لو مش عندك معمل، ابدأ بجهازك نفسه: تيرمكس على موبايلك + لابتوب على نفس شبكة البيت.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-warn"><b>تحذير:</b> تحذير: أي أداة بداخل الموقع تُستعمل على بيئة تجريبية فقط وليس للاستخدام غير القانوني، استخدم العلم فيما يرضي الله عز وجل.</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">🐍</span><span>كوبرا<small>TERMUX ARSENAL</small></span></a>
+        <p style="margin-top:14px">موقع عربي لتعلم أدوات تيرمكس خطوة بخطوة، من أول <code class="inline">pkg install</code> لحد فهم الثغرة وإصلاحها.</p>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="tools.html">كل الأدوات</a></li>
+          <li><a href="commands.html">أوامر جاهزة</a></li>
+          <li><a href="setup.html">تثبيت تيرمكس</a></li>
+          <li><a href="about.html">عن الموقع وسياسة الاستخدام</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="https://youtube.com/@cobra_youtuber" target="_blank" rel="noopener">يوتيوب</a></li>
+          <li><a href="https://t.me/cobra_elyoutuber" target="_blank" rel="noopener">تيليجرام</a></li>
+          <li><a href="https://www.instagram.com/hamo_elyoutuber" target="_blank" rel="noopener">انستجرام</a></li>
+          <li><a href="https://cobra-shop.github.io/cobra-shop" target="_blank" rel="noopener">الموقع القديم</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> كوبرا اليوتيوبر — كل الحقوق محفوظة.</span>
+      <span>built for learning // ethical hacking only</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>netcat — شرح وأوامر جاهزة في تيرمكس | كوبرا</title>
+<meta name="description" content="أبسط طريقة تفتح بورت، تكلّم سيرفر، وتنقل ملف.">
+<meta name="theme-color" content="#05070a">
+<meta name="author" content="كوبرا اليوتيوبر">
+<link rel="canonical" href="https://cobra-shop.github.io/cobra-shop/netcat.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="كوبرا | أدوات تيرمكس">
+<meta property="og:title" content="netcat — شرح وأوامر جاهزة في تيرمكس | كوبرا">
+<meta property="og:description" content="أبسط طريقة تفتح بورت، تكلّم سيرفر، وتنقل ملف.">
+<meta property="og:url" content="https://cobra-shop.github.io/cobra-shop/netcat.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "netcat — شرح وأوامر جاهزة", "description": "أبسط طريقة تفتح بورت، تكلّم سيرفر، وتنقل ملف.", "inLanguage": "ar", "url": "https://cobra-shop.github.io/cobra-shop/netcat.html", "author": {"@type": "Person", "name": "كوبرا اليوتيوبر"}, "publisher": {"@type": "Organization", "name": "كوبرا اليوتيوبر"}}</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js-anim");</script>
+<div class="warn-bar"><span class="dot">⚠</span> <b>بيئة تجريبية فقط</b> — كل الأدوات والأوامر هنا للتعلم على أجهزة تملكها أو معمل مخصص للتدريب. <span class="dot">⚠</span></div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="mark">🐍</span>
+      <span>كوبرا<small>TERMUX ARSENAL</small></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية"><ul class="nav-links"><li><a href="index.html">الرئيسية</a></li><li><a href="tools.html" class="active">الأدوات</a></li><li><a href="commands.html">أوامر جاهزة</a></li><li><a href="setup.html">تثبيت تيرمكس</a></li><li><a href="about.html">عن الموقع</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
+    <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <nav class="crumb" aria-label="مسار التنقل">
+    <a href="index.html">home</a><span class="sep">/</span><a href="tools.html">tools</a><span class="sep">/</span><span>netcat</span>
+  </nav>
+
+  <header class="tool-head">
+    <div class="cat-line"><span class="chip">🛰️ الشبكات</span><span class="chip red">سهل</span><span class="chip">6 أوامر</span></div>
+    <h1>netcat<em>_</em></h1>
+    <p class="sub">أبسط طريقة تفتح بورت، تكلّم سيرفر، وتنقل ملف.</p>
+    <div class="tool-meta">
+      <span>الأداة: <b>netcat</b></span>
+      <span>المستوى: <b>سهل</b></span>
+      <span>البيئة: <b>Termux / Linux</b></span>
+    </div>
+  </header>
+</div>
+
+<section style="padding-top:26px">
+  <div class="wrap">
+    <div class="article">
+      <div class="note note-red">
+        <b>حدود الاستخدام</b>
+        <p>نقل الملفات والاستماع للتدريب على أجهزتك فقط. فتح بورت للإنترنت من غير وعي بيحوّل موبايلك لهدف.</p>
+      </div>
+
+      <h2>الأداة دي بتعمل إيه</h2>
+      <p>netcat (أو nc) أداة صغيرة بتعمل حاجتين: تفتح اتصال TCP/UDP لأي عنوان وبورت، أو تستمع على بورت عندك. بيها بتفهم إزاي البروتوكولات بتتكلم من جوه، بدل ما تشوفها من المتصفح بس.</p><p>أشهر استخدام ليها في المعامل: فتح مستمع (listener) على جهازك ونقل ملف بين جهازين على نفس الشبكة، أو اختبار إن بورت معين فاتح ولا لأ.</p>
+
+      <h2>التثبيت في تيرمكس</h2>
+      <p>الأوامر دي بتتكتب جوه تيرمكس بالترتيب. لو ظهر <code class="inline">Unable to locate package</code>، شغّل <code class="inline">pkg update</code> الأول.</p>
+      <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg install netcat-openbsd -y</code></pre></div><div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>nc -h</code></pre></div>
+
+      <h2>أوامر جاهزة للنسخ</h2>
+      <p>كل أمر جنبه شرحه. اضغط «نسخ» وبعدين الصقه في تيرمكس.</p>
+      <div class="cmd">
+  <div class="cmd-desc"><span class="num">01</span><span>اختبار سريع: البورت 22 فاتح ولا مقفول؟ -vz فحص من غير ما تفتح جلسة.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>nc -vz 192.168.1.10 22</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">02</span><span>فتح مستمع على البورت 4444 على جهازك. -l استماع، -v تفاصيل، -n بدون DNS، -p تحديد البورت.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>nc -lvnp 4444</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">03</span><span>الاتصال بسيرفر ويب يدوياً. بعدها اكتب <code class='inline'>GET / HTTP/1.1</code> وسطرين Enter تشوف رد السيرفر الخام.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>nc 192.168.1.10 80</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">04</span><span>استقبال ملف على جهازك وحفظه. الأمر ده على الجهاز المستقبِل.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>nc -lvnp 9000 &gt; received.txt</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">05</span><span>إرسال ملف من جهازك للجهاز اللي فاتح المستمع. استبدل العنوان بعنوان جهازك.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>nc 192.168.1.5 9000 &lt; file.txt</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">06</span><span>مستمع UDP بدل TCP، مفيد لتجربة بروتوكولات زي DNS محلياً.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>nc -u -lvnp 5353</code></pre></div>
+</div>
+
+      <h2>سيناريو تدريب</h2>
+      <div class="note note-ok">
+        <b>المعمل</b>
+        <p>جهازين على نفس شبكة البيت: موبايلك بالأمر الأول، ولابتوب أو VM بالأمر التاني. أو استخدم <code class='inline'>nc -lvnp 4444</code> على جهازك واتصل بيه من نفس الجهاز بـ <code class='inline'>nc 127.0.0.1 4444</code>.</p>
+      </div>
+
+      <h2>نصايح من التجربة</h2>
+      <ul><li>لو الأمر رجّع <code class='inline'>connection refused</code> يبقى البورت مقفول أو مفيش خدمة شغالة عليه.</li><li>لو فضل معلّق من غير رد، غالباً فيه جدار حماية بيسقط الحزم (drop) بدل ما يرفضها.</li><li>اكتب <code class='inline'>nc -h</code> مرة وشوف الفروق بين نسخة BSD ونسخة GNU، الخيارات بتختلف.</li></ul>
+
+      <h2>أخطاء شائعة</h2>
+      <ul><li>فتح مستمع على بورت ونسيانه شغال، وبعدين الاستغراب إن البورت مشغول.</li><li>الاستماع على بورت مكشوف للإنترنت: أي حد يقدر يبعتلك بيانات. خليك على الشبكة المحلية.</li></ul>
+
+      <div class="note note-warn">
+        <b>قاعدة واحدة تحكم كل حاجة</b>
+        <p>لو الجهاز أو الشبكة مش بتاعتك ومش مصرّح لك بيها كتابةً، متشغّلش الأداة. الاختبار الأخلاقي معناه تصريح، مش نية حسنة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">// NEXT</span><h2>أدوات قريبة من دي</h2></div>
+    <div class="grid grid-3"><a class="tool-card" href="nmap.html">
+  <div class="tool-top"><span class="tool-name">nmap<span>/</span></span><span class="chip">الشبكات</span></div>
+  <h3>ماسح الشبكات</h3><p>أول أداة في أي معمل: تعرف إيه شغال على الشبكة.</p>
+  <span class="tool-link">افتح <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a><a class="tool-card" href="metasploit.html">
+  <div class="tool-top"><span class="tool-name">metasploit<span>/</span></span><span class="chip">الاستغلال</span></div>
+  <h3>فريمورك الاستغلال</h3><p>أكبر مكتبة استغلالات تعليمية، بتشتغل على أجهزة معمل مصممة عمداً للاختراق.</p>
+  <span class="tool-link">افتح <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;justify-content:space-between"><a class="btn btn-ghost" href="nmap.html"><svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg> ماسح الشبكات</a><a class="btn btn-ghost" href="hydra.html"><svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg> اختبار كلمات المرور</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-warn"><b>تحذير:</b> تحذير: أي أداة بداخل الموقع تُستعمل على بيئة تجريبية فقط وليس للاستخدام غير القانوني، استخدم العلم فيما يرضي الله عز وجل.</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">🐍</span><span>كوبرا<small>TERMUX ARSENAL</small></span></a>
+        <p style="margin-top:14px">موقع عربي لتعلم أدوات تيرمكس خطوة بخطوة، من أول <code class="inline">pkg install</code> لحد فهم الثغرة وإصلاحها.</p>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="tools.html">كل الأدوات</a></li>
+          <li><a href="commands.html">أوامر جاهزة</a></li>
+          <li><a href="setup.html">تثبيت تيرمكس</a></li>
+          <li><a href="about.html">عن الموقع وسياسة الاستخدام</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="https://youtube.com/@cobra_youtuber" target="_blank" rel="noopener">يوتيوب</a></li>
+          <li><a href="https://t.me/cobra_elyoutuber" target="_blank" rel="noopener">تيليجرام</a></li>
+          <li><a href="https://www.instagram.com/hamo_elyoutuber" target="_blank" rel="noopener">انستجرام</a></li>
+          <li><a href="https://cobra-shop.github.io/cobra-shop" target="_blank" rel="noopener">الموقع القديم</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> كوبرا اليوتيوبر — كل الحقوق محفوظة.</span>
+      <span>built for learning // ethical hacking only</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hashcat — شرح وأوامر جاهزة في تيرمكس | كوبرا</title>
+<meta name="description" content="أسرع من John على كارت الشاشة، وعلى الموبايل بيفضل بطيء لكنه بيعلّمك منطق الهجوم.">
+<meta name="theme-color" content="#05070a">
+<meta name="author" content="كوبرا اليوتيوبر">
+<link rel="canonical" href="https://cobra-shop.github.io/cobra-shop/hashcat.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="كوبرا | أدوات تيرمكس">
+<meta property="og:title" content="hashcat — شرح وأوامر جاهزة في تيرمكس | كوبرا">
+<meta property="og:description" content="أسرع من John على كارت الشاشة، وعلى الموبايل بيفضل بطيء لكنه بيعلّمك منطق الهجوم.">
+<meta property="og:url" content="https://cobra-shop.github.io/cobra-shop/hashcat.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "hashcat — شرح وأوامر جاهزة", "description": "أسرع من John على كارت الشاشة، وعلى الموبايل بيفضل بطيء لكنه بيعلّمك منطق الهجوم.", "inLanguage": "ar", "url": "https://cobra-shop.github.io/cobra-shop/hashcat.html", "author": {"@type": "Person", "name": "كوبرا اليوتيوبر"}, "publisher": {"@type": "Organization", "name": "كوبرا اليوتيوبر"}}</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js-anim");</script>
+<div class="warn-bar"><span class="dot">⚠</span> <b>بيئة تجريبية فقط</b> — كل الأدوات والأوامر هنا للتعلم على أجهزة تملكها أو معمل مخصص للتدريب. <span class="dot">⚠</span></div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="mark">🐍</span>
+      <span>كوبرا<small>TERMUX ARSENAL</small></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية"><ul class="nav-links"><li><a href="index.html">الرئيسية</a></li><li><a href="tools.html" class="active">الأدوات</a></li><li><a href="commands.html">أوامر جاهزة</a></li><li><a href="setup.html">تثبيت تيرمكس</a></li><li><a href="about.html">عن الموقع</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
+    <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <nav class="crumb" aria-label="مسار التنقل">
+    <a href="index.html">home</a><span class="sep">/</span><a href="tools.html">tools</a><span class="sep">/</span><span>hashcat</span>
+  </nav>
+
+  <header class="tool-head">
+    <div class="cat-line"><span class="chip">🔑 كلمات المرور</span><span class="chip red">متقدم</span><span class="chip">5 أوامر</span></div>
+    <h1>hashcat<em>_</em></h1>
+    <p class="sub">أسرع من John على كارت الشاشة، وعلى الموبايل بيفضل بطيء لكنه بيعلّمك منطق الهجوم.</p>
+    <div class="tool-meta">
+      <span>الأداة: <b>hashcat</b></span>
+      <span>المستوى: <b>متقدم</b></span>
+      <span>البيئة: <b>Termux / Linux</b></span>
+    </div>
+  </header>
+</div>
+
+<section style="padding-top:26px">
+  <div class="wrap">
+    <div class="article">
+      <div class="note note-red">
+        <b>حدود الاستخدام</b>
+        <p>التجربة على هاشاتك أو من معملك. أي هاشات لناس تانية خارج نطاق التدريب.</p>
+      </div>
+
+      <h2>الأداة دي بتعمل إيه</h2>
+      <p>hashcat بيدعم مئات أنواع الهاشات وأنماط هجوم مختلفة: قاموس، قناع (mask)، هجين. قوته الحقيقية على كارت شاشة، ولأنه بيشتغل على معالج الموبايل في تيرمكس، السرعة هنا بتبقى محدودة جداً.</p><p>قيمته التعليمية إنه بيوريك إزاي نفس الكلمة بتتكسر بسرعة مختلفة حسب نوع الهاش، وإزاي سياسة كلمة المرور بتغيّر المعادلة كلها.</p>
+
+      <h2>التثبيت في تيرمكس</h2>
+      <p>الأوامر دي بتتكتب جوه تيرمكس بالترتيب. لو ظهر <code class="inline">Unable to locate package</code>، شغّل <code class="inline">pkg update</code> الأول.</p>
+      <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg install hashcat -y</code></pre></div><div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>hashcat --version</code></pre></div>
+
+      <h2>أوامر جاهزة للنسخ</h2>
+      <p>كل أمر جنبه شرحه. اضغط «نسخ» وبعدين الصقه في تيرمكس.</p>
+      <div class="cmd">
+  <div class="cmd-desc"><span class="num">01</span><span>هجوم قاموس على MD5. -m 0 نوع الهاش، -a 0 وضع القاموس.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>hashcat -m 0 -a 0 hash.txt pass.txt</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">02</span><span>نفس الفكرة على هاش NTLM (ويندوز). النوع 1000.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>hashcat -m 1000 -a 0 ntlm.txt pass.txt</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">03</span><span>هجوم قناع: يجرب كل التركيبات لأربع خانات، و?a معناها أي حرف أو رقم أو رمز.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>hashcat -m 0 -a 3 hash.txt ?a?a?a?a</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">04</span><span>عرض النتايج المحفوظة.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>hashcat -m 0 hash.txt --show</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">05</span><span>حفظ الكلمات اللي اتكسرت في ملف منفصل.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>hashcat -m 0 -a 0 hash.txt pass.txt -o cracked.txt</code></pre></div>
+</div>
+
+      <h2>سيناريو تدريب</h2>
+      <div class="note note-ok">
+        <b>المعمل</b>
+        <p>ولّد بنفسك هاشات لكلمات مرور تجريبية بأدوات بايثون (<code class='inline'>hashlib</code>)، وجرب تكسرها بقاموس صغير. جرّب كلمة 6 حروف وكلمة 12 حرف وقارن الوقت.</p>
+      </div>
+
+      <h2>نصايح من التجربة</h2>
+      <ul><li>في تيرمكس hashcat بيستخدم المعالج (CPU). توقعات السرعة لازم تبقى واقعية: ملايين قليلة في الثانية، مش مليارات.</li><li>لو ظهر خطأ عن مكتبة OpenCL، شوف رسالة الخطأ الأول قبل ما تدور على حلول عشوائية.</li><li>استخدم <code class='inline'>--potfile-path</code> لو عايز تفصل نتايج كل تجربة.</li></ul>
+
+      <h2>أخطاء شائعة</h2>
+      <ul><li>اختيار نوع هاش غلط (-m) وبعدين الاستغراب إن مفيش نتيجة.</li><li>تشغيله على قوائم ضخمة على الموبايل وتوقع نتيجة في دقايق.</li></ul>
+
+      <div class="note note-warn">
+        <b>قاعدة واحدة تحكم كل حاجة</b>
+        <p>لو الجهاز أو الشبكة مش بتاعتك ومش مصرّح لك بيها كتابةً، متشغّلش الأداة. الاختبار الأخلاقي معناه تصريح، مش نية حسنة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">// NEXT</span><h2>أدوات قريبة من دي</h2></div>
+    <div class="grid grid-3"><a class="tool-card" href="john.html">
+  <div class="tool-top"><span class="tool-name">john the ripper<span>/</span></span><span class="chip">كلمات المرور</span></div>
+  <h3>كاسر الهاشات</h3><p>بياخد بصمة (hash) ويجرب يرجع منها كلمة المرور الأصلية.</p>
+  <span class="tool-link">افتح <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a><a class="tool-card" href="hydra.html">
+  <div class="tool-top"><span class="tool-name">hydra<span>/</span></span><span class="chip">كلمات المرور</span></div>
+  <h3>اختبار كلمات المرور</h3><p>بتجرب قوائم كلمات مرور على خدمة في معملك، عشان تعرف كلمة السر الضعيفة قبل غيرك.</p>
+  <span class="tool-link">افتح <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;justify-content:space-between"><a class="btn btn-ghost" href="john.html"><svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg> كاسر الهاشات</a><a class="btn btn-ghost" href="sqlmap.html"><svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg> فاحص حقن SQL</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-warn"><b>تحذير:</b> تحذير: أي أداة بداخل الموقع تُستعمل على بيئة تجريبية فقط وليس للاستخدام غير القانوني، استخدم العلم فيما يرضي الله عز وجل.</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">🐍</span><span>كوبرا<small>TERMUX ARSENAL</small></span></a>
+        <p style="margin-top:14px">موقع عربي لتعلم أدوات تيرمكس خطوة بخطوة، من أول <code class="inline">pkg install</code> لحد فهم الثغرة وإصلاحها.</p>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="tools.html">كل الأدوات</a></li>
+          <li><a href="commands.html">أوامر جاهزة</a></li>
+          <li><a href="setup.html">تثبيت تيرمكس</a></li>
+          <li><a href="about.html">عن الموقع وسياسة الاستخدام</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="https://youtube.com/@cobra_youtuber" target="_blank" rel="noopener">يوتيوب</a></li>
+          <li><a href="https://t.me/cobra_elyoutuber" target="_blank" rel="noopener">تيليجرام</a></li>
+          <li><a href="https://www.instagram.com/hamo_elyoutuber" target="_blank" rel="noopener">انستجرام</a></li>
+          <li><a href="https://cobra-shop.github.io/cobra-shop" target="_blank" rel="noopener">الموقع القديم</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> كوبرا اليوتيوبر — كل الحقوق محفوظة.</span>
+      <span>built for learning // ethical hacking only</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>

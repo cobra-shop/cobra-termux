@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>metasploit — شرح وأوامر جاهزة في تيرمكس | كوبرا</title>
+<meta name="description" content="أكبر مكتبة استغلالات تعليمية، بتشتغل على أجهزة معمل مصممة عمداً للاختراق.">
+<meta name="theme-color" content="#05070a">
+<meta name="author" content="كوبرا اليوتيوبر">
+<link rel="canonical" href="https://cobra-shop.github.io/cobra-shop/metasploit.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="كوبرا | أدوات تيرمكس">
+<meta property="og:title" content="metasploit — شرح وأوامر جاهزة في تيرمكس | كوبرا">
+<meta property="og:description" content="أكبر مكتبة استغلالات تعليمية، بتشتغل على أجهزة معمل مصممة عمداً للاختراق.">
+<meta property="og:url" content="https://cobra-shop.github.io/cobra-shop/metasploit.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "metasploit — شرح وأوامر جاهزة", "description": "أكبر مكتبة استغلالات تعليمية، بتشتغل على أجهزة معمل مصممة عمداً للاختراق.", "inLanguage": "ar", "url": "https://cobra-shop.github.io/cobra-shop/metasploit.html", "author": {"@type": "Person", "name": "كوبرا اليوتيوبر"}, "publisher": {"@type": "Organization", "name": "كوبرا اليوتيوبر"}}</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js-anim");</script>
+<div class="warn-bar"><span class="dot">⚠</span> <b>بيئة تجريبية فقط</b> — كل الأدوات والأوامر هنا للتعلم على أجهزة تملكها أو معمل مخصص للتدريب. <span class="dot">⚠</span></div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="mark">🐍</span>
+      <span>كوبرا<small>TERMUX ARSENAL</small></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية"><ul class="nav-links"><li><a href="index.html">الرئيسية</a></li><li><a href="tools.html" class="active">الأدوات</a></li><li><a href="commands.html">أوامر جاهزة</a></li><li><a href="setup.html">تثبيت تيرمكس</a></li><li><a href="about.html">عن الموقع</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
+    <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <nav class="crumb" aria-label="مسار التنقل">
+    <a href="index.html">home</a><span class="sep">/</span><a href="tools.html">tools</a><span class="sep">/</span><span>metasploit</span>
+  </nav>
+
+  <header class="tool-head">
+    <div class="cat-line"><span class="chip">💥 الاستغلال</span><span class="chip red">متقدم</span><span class="chip">7 أوامر</span></div>
+    <h1>metasploit<em>_</em></h1>
+    <p class="sub">أكبر مكتبة استغلالات تعليمية، بتشتغل على أجهزة معمل مصممة عمداً للاختراق.</p>
+    <div class="tool-meta">
+      <span>الأداة: <b>metasploit</b></span>
+      <span>المستوى: <b>متقدم</b></span>
+      <span>البيئة: <b>Termux / Linux</b></span>
+    </div>
+  </header>
+</div>
+
+<section style="padding-top:26px">
+  <div class="wrap">
+    <div class="article">
+      <div class="note note-red">
+        <b>حدود الاستخدام</b>
+        <p>Metasploit للاستخدام على أجهزة معمل مصممة للتدريب فقط. الاستغلال على أي نظام حقيقي جريمة.</p>
+      </div>
+
+      <h2>الأداة دي بتعمل إيه</h2>
+      <p>Metasploit فريمورك فيه مكتبة ضخمة من الوحدات (modules): استغلالات، مسح، ما بعد الاستغلال. الفكرة إنك تختار هدف في معملك، تختار الوحدة المناسبة، تضبط الإعدادات، وتشوف إيه بيحصل.</p><p>الوحدة الوحيدة اللي هتشتغل عليها في البداية هي استغلال خدمة قديمة في جهاز Metasploitable — جهاز وهمي متصمم عمداً يكون هدف تدريب. أي استخدام خارج المعمل ده اعتداء.</p>
+
+      <h2>التثبيت في تيرمكس</h2>
+      <p>الأوامر دي بتتكتب جوه تيرمكس بالترتيب. لو ظهر <code class="inline">Unable to locate package</code>، شغّل <code class="inline">pkg update</code> الأول.</p>
+      <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg install unstable-repo -y</code></pre></div><div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg install metasploit -y</code></pre></div><div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>msfconsole -v</code></pre></div>
+
+      <h2>أوامر جاهزة للنسخ</h2>
+      <p>كل أمر جنبه شرحه. اضغط «نسخ» وبعدين الصقه في تيرمكس.</p>
+      <div class="cmd">
+  <div class="cmd-desc"><span class="num">01</span><span>فتح الكونسول من غير بانر. -q اختياري.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>msfconsole -q</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">02</span><span>البحث عن وحدات مرتبطة بخدمة vsftpd.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>search vsftpd</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">03</span><span>اختيار وحدة استغلال معروفة في معمل Metasploitable. تقدر تكتب رقم الوحدة من نتيجة search.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>use exploit/unix/ftp/vsftpd_234_backdoor</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">04</span><span>تحديد عنوان الهدف (جهاز المعمل).</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>set RHOSTS 192.168.1.20</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">05</span><span>تحديد عنوان جهازك اللي هيستقبل الاتصال الراجع.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>set LHOST 192.168.1.5</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">06</span><span>تشغيل الوحدة. بعد النجاح: sessions -l لعرض الجلسات، و sessions -i 1 للدخول.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>run</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">07</span><span>مراجعة الإعدادات المطلوبة قبل التشغيل. أهم أمر في الأداة كلها.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>show options</code></pre></div>
+</div>
+
+      <h2>سيناريو تدريب</h2>
+      <div class="note note-ok">
+        <b>المعمل</b>
+        <p>Metasploitable 2 أو 3 على VirtualBox على لابتوب، في شبكة داخلية (Host-only) مع الموبايل. متوصلش المعمل بالإنترنت ولا بشبكة البيت.</p>
+      </div>
+
+      <h2>نصايح من التجربة</h2>
+      <ul><li>الحجم كبير (أكتر من جيجا) والأداء على الموبايل بطيء. لو عندك لابتوب استخدمه، والفكرة واحدة.</li><li>اتعلم الأول قراءة الوحدة: <code class='inline'>info</code> بيقولك الوحدة بتستغل إيه ومحتاجة إيه.</li><li>الجلسة اللي بتفتحها على Metasploitable دعوة صريحة إنك تفهم إزاي الاستغلال بيشتغل، مش للتفاخر.</li></ul>
+
+      <h2>أخطاء شائعة</h2>
+      <ul><li>تشغيل وحدة على جهاز حقيقي: ممكن يتسبب في تعطيل خدمة أو ضرر، والقانون واضح.</li><li>نسيان إن msfconsole محتاج ذاكرة، وممكن يتقفل على موبايل بذاكرة قليلة.</li></ul>
+
+      <div class="note note-warn">
+        <b>قاعدة واحدة تحكم كل حاجة</b>
+        <p>لو الجهاز أو الشبكة مش بتاعتك ومش مصرّح لك بيها كتابةً، متشغّلش الأداة. الاختبار الأخلاقي معناه تصريح، مش نية حسنة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">// NEXT</span><h2>أدوات قريبة من دي</h2></div>
+    <div class="grid grid-3"><a class="tool-card" href="nmap.html">
+  <div class="tool-top"><span class="tool-name">nmap<span>/</span></span><span class="chip">الشبكات</span></div>
+  <h3>ماسح الشبكات</h3><p>أول أداة في أي معمل: تعرف إيه شغال على الشبكة.</p>
+  <span class="tool-link">افتح <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a><a class="tool-card" href="netcat.html">
+  <div class="tool-top"><span class="tool-name">netcat<span>/</span></span><span class="chip">الشبكات</span></div>
+  <h3>السكين السويسري</h3><p>أبسط طريقة تفتح بورت، تكلّم سيرفر، وتنقل ملف.</p>
+  <span class="tool-link">افتح <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;justify-content:space-between"><a class="btn btn-ghost" href="gobuster.html"><svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg> اكتشاف المسارات</a><a class="btn btn-ghost" href="aircrack-ng.html"><svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg> أدوات الشبكات اللاسلكية</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-warn"><b>تحذير:</b> تحذير: أي أداة بداخل الموقع تُستعمل على بيئة تجريبية فقط وليس للاستخدام غير القانوني، استخدم العلم فيما يرضي الله عز وجل.</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">🐍</span><span>كوبرا<small>TERMUX ARSENAL</small></span></a>
+        <p style="margin-top:14px">موقع عربي لتعلم أدوات تيرمكس خطوة بخطوة، من أول <code class="inline">pkg install</code> لحد فهم الثغرة وإصلاحها.</p>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="tools.html">كل الأدوات</a></li>
+          <li><a href="commands.html">أوامر جاهزة</a></li>
+          <li><a href="setup.html">تثبيت تيرمكس</a></li>
+          <li><a href="about.html">عن الموقع وسياسة الاستخدام</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="https://youtube.com/@cobra_youtuber" target="_blank" rel="noopener">يوتيوب</a></li>
+          <li><a href="https://t.me/cobra_elyoutuber" target="_blank" rel="noopener">تيليجرام</a></li>
+          <li><a href="https://www.instagram.com/hamo_elyoutuber" target="_blank" rel="noopener">انستجرام</a></li>
+          <li><a href="https://cobra-shop.github.io/cobra-shop" target="_blank" rel="noopener">الموقع القديم</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> كوبرا اليوتيوبر — كل الحقوق محفوظة.</span>
+      <span>built for learning // ethical hacking only</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>

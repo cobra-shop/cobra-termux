@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>theHarvester — شرح وأوامر جاهزة في تيرمكس | كوبرا</title>
+<meta name="description" content="بيجمع معلومات متاحة للعامة عن نطاقك: إيميلات، نطاقات فرعية، أسماء.">
+<meta name="theme-color" content="#05070a">
+<meta name="author" content="كوبرا اليوتيوبر">
+<link rel="canonical" href="https://cobra-shop.github.io/cobra-shop/theharvester.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="كوبرا | أدوات تيرمكس">
+<meta property="og:title" content="theHarvester — شرح وأوامر جاهزة في تيرمكس | كوبرا">
+<meta property="og:description" content="بيجمع معلومات متاحة للعامة عن نطاقك: إيميلات، نطاقات فرعية، أسماء.">
+<meta property="og:url" content="https://cobra-shop.github.io/cobra-shop/theharvester.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "theHarvester — شرح وأوامر جاهزة", "description": "بيجمع معلومات متاحة للعامة عن نطاقك: إيميلات، نطاقات فرعية، أسماء.", "inLanguage": "ar", "url": "https://cobra-shop.github.io/cobra-shop/theharvester.html", "author": {"@type": "Person", "name": "كوبرا اليوتيوبر"}, "publisher": {"@type": "Organization", "name": "كوبرا اليوتيوبر"}}</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js-anim");</script>
+<div class="warn-bar"><span class="dot">⚠</span> <b>بيئة تجريبية فقط</b> — كل الأدوات والأوامر هنا للتعلم على أجهزة تملكها أو معمل مخصص للتدريب. <span class="dot">⚠</span></div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="mark">🐍</span>
+      <span>كوبرا<small>TERMUX ARSENAL</small></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية"><ul class="nav-links"><li><a href="index.html">الرئيسية</a></li><li><a href="tools.html" class="active">الأدوات</a></li><li><a href="commands.html">أوامر جاهزة</a></li><li><a href="setup.html">تثبيت تيرمكس</a></li><li><a href="about.html">عن الموقع</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
+    <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <nav class="crumb" aria-label="مسار التنقل">
+    <a href="index.html">home</a><span class="sep">/</span><a href="tools.html">tools</a><span class="sep">/</span><span>theharvester</span>
+  </nav>
+
+  <header class="tool-head">
+    <div class="cat-line"><span class="chip">🔍 الاستطلاع</span><span class="chip red">متوسط</span><span class="chip">4 أوامر</span></div>
+    <h1>theHarvester<em>_</em></h1>
+    <p class="sub">بيجمع معلومات متاحة للعامة عن نطاقك: إيميلات، نطاقات فرعية، أسماء.</p>
+    <div class="tool-meta">
+      <span>الأداة: <b>theHarvester</b></span>
+      <span>المستوى: <b>متوسط</b></span>
+      <span>البيئة: <b>Termux / Linux</b></span>
+    </div>
+  </header>
+</div>
+
+<section style="padding-top:26px">
+  <div class="wrap">
+    <div class="article">
+      <div class="note note-red">
+        <b>حدود الاستخدام</b>
+        <p>استخدم الأداة على نطاقك أنت. جمع بيانات عن جهات تانية حتى من مصادر عامة ممكن يقع تحت قوانين حماية البيانات.</p>
+      </div>
+
+      <h2>الأداة دي بتعمل إيه</h2>
+      <p>theHarvester بيجمع من مصادر عامة (محركات بحث، شهادات SSL، مصادر مفتوحة) أي حاجة مرتبطة بنطاق: عناوين إيميل، نطاقات فرعية، أسماء موظفين ظاهرة. ده الجزء اللي اسمه OSINT: معلومات موجودة أصلاً ومتاحة للجميع.</p><p>الفايدة التعليمية: تشوف بنفسك إيه اللي موقعك أو شركتك بتسيبه مكشوف للعامة من غير ما تقصد، وتصلحه. كتير من الهجمات بتبدأ من معلومة زي دي.</p>
+
+      <h2>التثبيت في تيرمكس</h2>
+      <p>الأوامر دي بتتكتب جوه تيرمكس بالترتيب. لو ظهر <code class="inline">Unable to locate package</code>، شغّل <code class="inline">pkg update</code> الأول.</p>
+      <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>pkg install python git -y</code></pre></div><div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>git clone --depth 1 https://github.com/laramies/theHarvester.git ~/theHarvester</code></pre></div><div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>cd ~/theHarvester &amp;&amp; pip install -r requirements.txt</code></pre></div>
+
+      <h2>أوامر جاهزة للنسخ</h2>
+      <p>كل أمر جنبه شرحه. اضغط «نسخ» وبعدين الصقه في تيرمكس.</p>
+      <div class="cmd">
+  <div class="cmd-desc"><span class="num">01</span><span>جمع معلومات عن نطاقك من محرك بحث واحد. غيّر النطاق لنطاقك أنت.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>python theHarvester.py -d yourdomain.com -b bing</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">02</span><span>مصدر تاني، مع تحديد عدد النتايج (-l).</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>python theHarvester.py -d yourdomain.com -b duckduckgo -l 200</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">03</span><span>كل المصادر المتاحة. بعض المصادر محتاجة مفاتيح API وهتتخطى من غيرها.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>python theHarvester.py -d yourdomain.com -b all</code></pre></div>
+</div><div class="cmd">
+  <div class="cmd-desc"><span class="num">04</span><span>حفظ النتيجة في ملفات تقرير (html و xml) تراجعها بعدين.</span></div>
+  <div class="code"><div class="code-head"><span class="code-title">$</span><button class="copy" type="button">نسخ</button></div><pre><code>python theHarvester.py -d yourdomain.com -b bing -f report</code></pre></div>
+</div>
+
+      <h2>سيناريو تدريب</h2>
+      <div class="note note-ok">
+        <b>المعمل</b>
+        <p>اعمل نطاق تجريبي أو استخدم نطاقك الشخصي. جرّب تشوف إيه اللي ظاهر عن نطاقك، وبعدين اكتب لنفسك قائمة إجراءات: إيميلات مش محتاجة تبقى عامة، نطاقات فرعية قديمة تتقفل.</p>
+      </div>
+
+      <h2>نصايح من التجربة</h2>
+      <ul><li>المصادر بتختلف في الجودة والسرعة. ابدأ بمصدر واحد وافهم شكله.</li><li>النتايج ممكن تحتوي إيميلات لناس — تعامل معاها كبيانات شخصية، والغرض مراجعة نطاقك مش جمع بيانات.</li><li>لو الأداة فشلت في التثبيت، شوف إصدار بايثون المطلوب في README المستودع.</li></ul>
+
+      <h2>أخطاء شائعة</h2>
+      <ul><li>استخدامها على نطاق شركة أو شخص تاني: حتى لو البيانات عامة، الجمع المنظم عنها مش تدريب.</li><li>توقع نتايج كاملة من مصدر واحد.</li></ul>
+
+      <div class="note note-warn">
+        <b>قاعدة واحدة تحكم كل حاجة</b>
+        <p>لو الجهاز أو الشبكة مش بتاعتك ومش مصرّح لك بيها كتابةً، متشغّلش الأداة. الاختبار الأخلاقي معناه تصريح، مش نية حسنة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">// NEXT</span><h2>أدوات قريبة من دي</h2></div>
+    <div class="grid grid-3"><a class="tool-card" href="sherlock.html">
+  <div class="tool-top"><span class="tool-name">sherlock<span>/</span></span><span class="chip">الاستطلاع</span></div>
+  <h3>البحث عن اسم مستخدم</h3><p>بيدور على اسم مستخدم واحد في مئات المواقع ويقولك فين موجود.</p>
+  <span class="tool-link">افتح <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a><a class="tool-card" href="nmap.html">
+  <div class="tool-top"><span class="tool-name">nmap<span>/</span></span><span class="chip">الشبكات</span></div>
+  <h3>ماسح الشبكات</h3><p>أول أداة في أي معمل: تعرف إيه شغال على الشبكة.</p>
+  <span class="tool-link">افتح <svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+</a></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;justify-content:space-between"><a class="btn btn-ghost" href="aircrack-ng.html"><svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg> أدوات الشبكات اللاسلكية</a><a class="btn btn-ghost" href="sherlock.html"><svg class="arw" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg> البحث عن اسم مستخدم</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-warn"><b>تحذير:</b> تحذير: أي أداة بداخل الموقع تُستعمل على بيئة تجريبية فقط وليس للاستخدام غير القانوني، استخدم العلم فيما يرضي الله عز وجل.</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">🐍</span><span>كوبرا<small>TERMUX ARSENAL</small></span></a>
+        <p style="margin-top:14px">موقع عربي لتعلم أدوات تيرمكس خطوة بخطوة، من أول <code class="inline">pkg install</code> لحد فهم الثغرة وإصلاحها.</p>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="tools.html">كل الأدوات</a></li>
+          <li><a href="commands.html">أوامر جاهزة</a></li>
+          <li><a href="setup.html">تثبيت تيرمكس</a></li>
+          <li><a href="about.html">عن الموقع وسياسة الاستخدام</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="https://youtube.com/@cobra_youtuber" target="_blank" rel="noopener">يوتيوب</a></li>
+          <li><a href="https://t.me/cobra_elyoutuber" target="_blank" rel="noopener">تيليجرام</a></li>
+          <li><a href="https://www.instagram.com/hamo_elyoutuber" target="_blank" rel="noopener">انستجرام</a></li>
+          <li><a href="https://cobra-shop.github.io/cobra-shop" target="_blank" rel="noopener">الموقع القديم</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> كوبرا اليوتيوبر — كل الحقوق محفوظة.</span>
+      <span>built for learning // ethical hacking only</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>
