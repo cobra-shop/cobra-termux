@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cobra-shop.github.io/cobra-shop/sitemap.xml
+Sitemap: https://cobra-shop.github.io/cobra-termux/sitemap.xml
