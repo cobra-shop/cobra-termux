@@ -761,13 +761,7 @@ code.inline{
   position:relative;
   overflow:hidden;
 }
-.course-card::before{
-  content:"PY";
-  position:absolute;inset-inline-start:-6px;bottom:-34px;
-  font-family:var(--mono);font-size:7rem;font-weight:800;
-  color:var(--green);opacity:.045;line-height:1;letter-spacing:-4px;
-  pointer-events:none;
-}
+
 .course-card .cc-main{position:relative;z-index:1}
 .course-card h3{font-size:1.35rem;color:#fff;margin:12px 0 10px;line-height:1.5}
 .course-card p{color:#c2d3cc;margin:0 0 14px;font-size:.98rem}
